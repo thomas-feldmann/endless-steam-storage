@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-label="Endless Steam Storage: Steam on your computer uses a drive that is stored on your home server" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">
+<title>Endless Steam Storage: Steam on your computer uses a drive that is stored on your home server</title>
+<rect width="960" height="400" rx="12" fill="#ffffff"/>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#818b98"/></marker>
+<marker id="blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#0969da"/></marker>
+<marker id="green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#1a7f37"/></marker>
+<marker id="orange" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#bc4c00"/></marker>
+<marker id="purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1L9 5L1 9z" fill="#8250df"/></marker>
+</defs>
+<rect x="24" y="24" width="440" height="190" rx="14" fill="#f6f8fa" stroke="#d1d9e0" stroke-width="1.2"/>
+<text x="44" y="52" font-size="12" fill="#59636e" font-weight="600" text-anchor="start">YOUR COMPUTER</text>
+<rect x="640" y="24" width="296" height="190" rx="14" fill="#f6f8fa" stroke="#d1d9e0" stroke-width="1.2"/>
+<text x="660" y="52" font-size="12" fill="#59636e" font-weight="600" text-anchor="start">YOUR HOME SERVER</text>
+<rect x="44" y="72" width="170" height="116" rx="10" fill="#ffffff" stroke="#d1d9e0" stroke-width="1.5"/>
+<path d="M45 86v88" stroke="#0969da" stroke-width="4" stroke-linecap="round"/>
+<g transform="translate(62 88) scale(1.15)" fill="none" stroke="#0969da" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></g>
+<text x="100" y="107" font-size="16" fill="#1f2328" font-weight="600" text-anchor="start">Steam</text>
+<text x="64" y="138" font-size="13.5" fill="#59636e" font-weight="400" text-anchor="start">Starts from the</text>
+<text x="64" y="159" font-size="13.5" fill="#59636e" font-weight="400" text-anchor="start">menu as always</text>
+<rect x="274" y="72" width="170" height="116" rx="10" fill="#ffffff" stroke="#d1d9e0" stroke-width="1.5"/>
+<path d="M275 86v88" stroke="#8250df" stroke-width="4" stroke-linecap="round"/>
+<g transform="translate(292 88) scale(1.15)" fill="none" stroke="#8250df" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></g>
+<text x="330" y="107" font-size="16" fill="#1f2328" font-weight="600" text-anchor="start">Drive</text>
+<text x="294" y="138" font-size="13.5" fill="#59636e" font-weight="400" text-anchor="start">Looks like a</text>
+<text x="294" y="159" font-size="13.5" fill="#59636e" font-weight="400" text-anchor="start">built-in disk</text>
+<rect x="660" y="72" width="256" height="116" rx="10" fill="#ffffff" stroke="#d1d9e0" stroke-width="1.5"/>
+<path d="M661 86v88" stroke="#bc4c00" stroke-width="4" stroke-linecap="round"/>
+<g transform="translate(678 88) scale(1.15)" fill="none" stroke="#bc4c00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="7" rx="1.5"/><rect x="2" y="14" width="20" height="7" rx="1.5"/><path d="M6 6.5h.01M6 17.5h.01M11 6.5h7M11 17.5h7"/></g>
+<text x="716" y="107" font-size="16" fill="#1f2328" font-weight="600" text-anchor="start">Your games</text>
+<text x="680" y="138" font-size="13.5" fill="#59636e" font-weight="400" text-anchor="start">One file on your server</text>
+<text x="680" y="159" font-size="13.5" fill="#59636e" font-weight="400" text-anchor="start">that grows with the games</text>
+<path d="M222 130H266" fill="none" stroke="#818b98" stroke-width="2" marker-end="url(#arrow)" marker-start="url(#arrow)"/>
+<path d="M452 130H652" fill="none" stroke="#8250df" stroke-width="2.5" marker-end="url(#purple)" marker-start="url(#purple)"/>
+<text x="552" y="116" font-size="12.5" fill="#8250df" font-weight="600" text-anchor="middle">home network</text>
+<text x="552" y="154" font-size="12.5" fill="#59636e" font-weight="400" text-anchor="middle">cable recommended</text>
+<path d="M112 270H848" fill="none" stroke="#818b98" stroke-width="1.5"/>
+<circle cx="112" cy="270" r="19" fill="#ffffff" stroke="#0969da" stroke-width="2.5"/>
+<text x="112" y="275.5" font-size="15" fill="#0969da" font-weight="700" text-anchor="middle">1</text>
+<text x="112" y="320" font-size="15" fill="#1f2328" font-weight="600" text-anchor="middle">Start Steam</text>
+<text x="112" y="341" font-size="13" fill="#59636e" font-weight="400" text-anchor="middle">from the menu</text>
+<circle cx="296" cy="270" r="19" fill="#ffffff" stroke="#8250df" stroke-width="2.5"/>
+<text x="296" y="275.5" font-size="15" fill="#8250df" font-weight="700" text-anchor="middle">2</text>
+<text x="296" y="320" font-size="15" fill="#1f2328" font-weight="600" text-anchor="middle">Drive connects</text>
+<text x="296" y="341" font-size="13" fill="#59636e" font-weight="400" text-anchor="middle">by itself</text>
+<circle cx="480" cy="270" r="19" fill="#ffffff" stroke="#1a7f37" stroke-width="2.5"/>
+<text x="480" y="275.5" font-size="15" fill="#1a7f37" font-weight="700" text-anchor="middle">3</text>
+<text x="480" y="320" font-size="15" fill="#1f2328" font-weight="600" text-anchor="middle">Play</text>
+<text x="480" y="341" font-size="13" fill="#59636e" font-weight="400" text-anchor="middle">as usual</text>
+<circle cx="664" cy="270" r="19" fill="#ffffff" stroke="#0969da" stroke-width="2.5"/>
+<text x="664" y="275.5" font-size="15" fill="#0969da" font-weight="700" text-anchor="middle">4</text>
+<text x="664" y="320" font-size="15" fill="#1f2328" font-weight="600" text-anchor="middle">Close Steam</text>
+<text x="664" y="341" font-size="13" fill="#59636e" font-weight="400" text-anchor="middle">when you are done</text>
+<circle cx="848" cy="270" r="19" fill="#ffffff" stroke="#8250df" stroke-width="2.5"/>
+<text x="848" y="275.5" font-size="15" fill="#8250df" font-weight="700" text-anchor="middle">5</text>
+<text x="848" y="320" font-size="15" fill="#1f2328" font-weight="600" text-anchor="middle">Drive disconnects</text>
+<text x="848" y="341" font-size="13" fill="#59636e" font-weight="400" text-anchor="middle">by itself</text>
+</svg>

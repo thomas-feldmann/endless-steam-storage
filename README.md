@@ -4,14 +4,10 @@
 
 **Your Steam library is too big for your computer? Put it on your home server.** Endless Steam Storage creates a network drive on your server, connects it when you start Steam and disconnects it when Steam ends. For Steam and your games it looks like a normal disk inside your computer.
 
-```mermaid
-flowchart LR
-    A[You start Steam] --> B[Drive is connected]
-    B --> C[You play]
-    C --> D[Steam ends]
-    D --> E[Drive is disconnected]
-    B <-. iSCSI, home network .-> S[(Your server)]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="images/how-it-works-dark.svg">
+  <img src="images/how-it-works-light.svg" width="960" alt="Steam on your computer uses a drive that is stored on your home server. Start Steam, the drive connects by itself, play, close Steam, the drive disconnects by itself.">
+</picture>
 
 Bash and iSCSI, for Linux. Nothing runs in the background while Steam is closed.
 
