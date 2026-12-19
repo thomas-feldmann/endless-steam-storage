@@ -1,0 +1,40 @@
+#!/bin/bash
+# Connects and disconnects the network drive. Runs as root through sudo, without arguments from the user except the verb.
+# Usage: endless-steam-storage-mount connect|disconnect
+set -u
+export PATH=/usr/sbin:/usr/bin:/sbin:/bin
+. /etc/endless-steam-storage.conf || exit 1      # TARGET PORTAL UUID MOUNT OWNER, written by install.sh, only root can change it
+device=/dev/disk/by-path/ip-$PORTAL-iscsi-$TARGET-lun-0
+session() { iscsiadm -m session 2>/dev/null | grep -qF " $TARGET "; }
+logout() { iscsiadm -m node -T "$TARGET" -p "$PORTAL" --logout; }
+
+case "${1:-}" in
+connect)
+  findmnt -rn -M "$MOUNT" >/dev/null && exit 0
+  systemctl start iscsid || exit 1
+  session || iscsiadm -m node -T "$TARGET" -p "$PORTAL" --login || exit 1
+  udevadm settle
+  for _ in $(seq 40); do [ -e "$device" ] && break; sleep 0.5; done
+  disk=$(readlink -f "$device")
+  if [ ! -b "$disk" ] || [ "$(blkid -p -s UUID -o value "$disk")" != "$UUID" ]; then
+    echo "The drive was not found"; logout; exit 1
+  fi
+  # Limit the write cache: a large download on a slow drive could otherwise freeze the whole computer
+  bdi=/sys/block/$(basename "$disk")/bdi
+  # The lower limit matters: without it, strict_limit can slow a freshly connected drive down to almost nothing
+  if [ -e "$bdi/min_bytes" ]; then
+    echo 268435456 > "$bdi/max_bytes" && echo 67108864 > "$bdi/min_bytes" && echo 1 > "$bdi/strict_limit"
+  fi
+  mkdir -p "$MOUNT"
+  mount -t xfs -o noatime,nosuid,nodev,_netdev "$disk" "$MOUNT" || { logout; exit 1; }
+  [ "$(stat -c %U "$MOUNT")" = "$OWNER" ] || chown "$OWNER:" "$MOUNT" ;;
+disconnect)
+  if findmnt -rn -M "$MOUNT" >/dev/null; then
+    umount "$MOUNT" || exit 1
+  fi
+  # Never log out while the file system is still mounted somewhere
+  findmnt -rn -S "UUID=$UUID" >/dev/null && { echo "The drive is still mounted elsewhere"; exit 1; }
+  if session; then logout || exit 1; fi ;;
+*) echo "Usage: endless-steam-storage-mount connect|disconnect"; exit 2 ;;
+esac
+exit 0

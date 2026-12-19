@@ -1,0 +1,50 @@
+#!/bin/bash
+# Connects the network drive, starts Steam and disconnects the drive after Steam has ended.
+. /etc/endless-steam-storage.conf || exit 1
+title="Endless Steam Storage"
+helper=/usr/local/sbin/endless-steam-storage-mount
+app=com.valvesoftware.Steam
+note() { echo "$1"; notify-send -i steam "$title" "$1" 2>/dev/null; }
+ask() { # question; without kdialog or zenity the answer is no
+  if command -v kdialog >/dev/null; then kdialog --title "$title" --warningcontinuecancel "$1"
+  elif command -v zenity >/dev/null; then zenity --question --title "$title" --text "$1"
+  else note "$1"; false; fi
+}
+if [ "$STEAM" = flatpak ]; then
+  start() { flatpak run $app "$@"; }
+  running() { flatpak ps --columns=application | grep -qx $app; }
+else
+  start() { "$STEAM" "$@"; }
+  running() { pgrep -x steam -u "$(id -u)" >/dev/null; }
+fi
+
+# Started by this script already: only pass on the call, for example a steam:// link
+exec 9>"${XDG_RUNTIME_DIR:-/tmp}/endless-steam-storage.lock"
+flock -n 9 || { start "$@" 9>&-; exit; }
+
+if ! findmnt -rn -M "$MOUNT" >/dev/null; then
+  host=${PORTAL%:*}
+  timeout 5 bash -c "</dev/tcp/$host/${PORTAL##*:}" 2>/dev/null || { note "The server does not answer. Steam starts without the games on it."; start "$@" 9>&-; exit; }
+  if running; then      # Steam looks for its libraries only when it starts
+    ask "Steam is already running and has to be restarted. Running games will be closed." 9>&- || exit 0
+    start -shutdown >/dev/null 2>&1 9>&-
+    for _ in $(seq 60); do running || break; sleep 1; done
+    running && { note "Steam could not be closed."; exit 1; }
+  fi
+  out=$(sudo -n $helper connect 2>&1 9>&-) || { note "Connecting failed: $out"; note "Steam starts without the games on the drive."; start "$@" 9>&-; exit; }
+fi
+note "Drive connected, Steam is starting."
+start "$@" 9>&-
+
+# Steam restarts itself for updates: disconnect only after it has been gone for ten seconds
+gone=0
+while [ $gone -lt 5 ]; do
+  if running; then gone=0; else gone=$((gone+1)); fi
+  sleep 2
+done
+for _ in $(seq 24); do
+  out=$(sudo -n $helper disconnect 2>&1 9>&-) && { note "Steam has ended, drive disconnected."; exit 0; }
+  sleep 5
+done
+note "The drive could not be disconnected. A program is probably still using it: $out"
+exit 1
