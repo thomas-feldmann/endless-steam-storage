@@ -67,7 +67,10 @@ The drive is a file that grows with your games. It can be larger than the free s
 
 ## How it was tested
 
-Version 1.0 was installed from scratch on two virtual machines, with Debian 13 as the server and Ubuntu 24.04 as the computer, using a stand-in program instead of Steam: creating, connecting, writing, disconnecting, restarting both machines, a server that does not answer, finding the server in the network, installing twice and removing. The author uses an earlier version of the same idea with the Flathub version of Steam and an 8 TB drive on Unraid. The setup script itself has not been tested on Unraid yet.
+- **Debian 13 as the server, Ubuntu 24.04 as the computer,** with a stand-in program instead of Steam: creating, connecting, writing, disconnecting, restarting both machines, a server that does not answer, finding the server in the network, installing twice and removing.
+- **Unraid 7.4.1 as the server, Ubuntu 24.04 with the real Steam package:** setup, Steam's first start with its own updates and restarts, a `steam://` link, closing Steam, a download with Valve's SteamCMD onto the drive, comparing the files after reconnecting, and removing.
+
+Both computers were virtual machines, and Steam was not signed in, so no game was installed or played in these tests. The author plays with an earlier version of the same idea, with the Flathub version of Steam and an 8 TB drive on Unraid.
 
 This project is not connected to Valve. Steam is a trademark of Valve Corporation.
 
