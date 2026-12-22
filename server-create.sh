@@ -39,7 +39,9 @@ else
   new=yes
 fi
 
-[ ! -f /etc/target/saveconfig.json ] || cp -L /etc/target/saveconfig.json "/etc/target/saveconfig.json.before-$name" 2>/dev/null || true
+for f in /etc/target/saveconfig.json /etc/rtslib-fb-target/saveconfig.json; do
+  [ ! -f "$f" ] || cp -L "$f" "$f.before-$name" 2>/dev/null || true
+done
 undo() {
   say "Creating the target failed, removing the unfinished parts."
   targetcli "/iscsi delete $target" >/dev/null 2>&1 || true
@@ -53,6 +55,8 @@ if compgen -G "$lio/core/fileio_*/$name" >/dev/null; then
 fi
 trap undo ERR
 targetcli /backstores/fileio create name="$name" file_or_dev="$image" write_back=true >&2
+# Deleted games give their space back to the server. Large steps, or formatting under Windows takes minutes.
+targetcli "/backstores/fileio/$name" set attribute emulate_tpu=1 max_unmap_lba_count=2097152 >&2 || true
 targetcli /iscsi create "$target" >&2
 # Only this one computer may connect. Two at the same time would destroy the file system.
 targetcli "/iscsi/$target/tpg1/acls" create "$initiator" add_mapped_luns=false >&2

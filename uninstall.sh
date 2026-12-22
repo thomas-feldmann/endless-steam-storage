@@ -13,6 +13,10 @@ for f in "$menu/steam.desktop" "$menu/com.valvesoftware.Steam.desktop"; do
     rm "$f"; [ ! -e "$f.before-endless-steam-storage" ] || mv "$f.before-endless-steam-storage" "$f"
   fi
 done
+case $TARGET in
+  *endless-steam-storage:*) ;;
+  *) echo "Removed. Your games are still on the server: $TARGET"; exit 0 ;;
+esac
 echo "Removed. The drive is still on the server. To delete it there, including all games on it, run these commands as root:"
 echo "  targetcli /iscsi delete $TARGET"
 echo "  targetcli /backstores/fileio delete $NAME"

@@ -3,8 +3,15 @@
 # Usage: endless-steam-storage-mount connect|disconnect
 set -u
 export PATH=/usr/sbin:/usr/bin:/sbin:/bin
-. /etc/endless-steam-storage.conf || exit 1      # TARGET PORTAL UUID MOUNT OWNER, written by install.sh, only root can change it
-device=/dev/disk/by-path/ip-$PORTAL-iscsi-$TARGET-lun-0
+. /etc/endless-steam-storage.conf || exit 1      # TYPE TARGET PORTAL UUID MOUNT OWNER, written by install.sh, only root can change it
+TYPE=${TYPE:-xfs}      # version 1.0 did not write it
+find_disk() { # the drive with the right UUID; its number differs between servers
+  local d
+  for d in /dev/disk/by-path/ip-"$PORTAL"-iscsi-"$TARGET"-lun-*; do
+    [ -b "$d" ] && [ "$(blkid -p -s UUID -o value "$d")" = "$UUID" ] && { readlink -f "$d"; return; }
+  done
+  return 1
+}
 session() { iscsiadm -m session 2>/dev/null | grep -qF " $TARGET "; }
 logout() { iscsiadm -m node -T "$TARGET" -p "$PORTAL" --logout; }
 
@@ -14,11 +21,9 @@ connect)
   systemctl start iscsid || exit 1
   session || iscsiadm -m node -T "$TARGET" -p "$PORTAL" --login || exit 1
   udevadm settle
-  for _ in $(seq 40); do [ -e "$device" ] && break; sleep 0.5; done
-  disk=$(readlink -f "$device")
-  if [ ! -b "$disk" ] || [ "$(blkid -p -s UUID -o value "$disk")" != "$UUID" ]; then
-    echo "The drive was not found"; logout; exit 1
-  fi
+  disk=
+  for _ in $(seq 40); do disk=$(find_disk) && break; sleep 0.5; done
+  if [ -z "$disk" ]; then echo "The drive was not found"; logout; exit 1; fi
   # Limit the write cache: a large download on a slow drive could otherwise freeze the whole computer
   bdi=/sys/block/$(basename "$disk")/bdi
   # The lower limit matters: without it, strict_limit can slow a freshly connected drive down to almost nothing
@@ -26,7 +31,7 @@ connect)
     echo 268435456 > "$bdi/max_bytes" && echo 67108864 > "$bdi/min_bytes" && echo 1 > "$bdi/strict_limit"
   fi
   mkdir -p "$MOUNT"
-  mount -t xfs -o noatime,nosuid,nodev,_netdev "$disk" "$MOUNT" || { logout; exit 1; }
+  mount -t "$TYPE" -o noatime,nosuid,nodev,_netdev "$disk" "$MOUNT" || { logout; exit 1; }
   [ "$(stat -c %U "$MOUNT")" = "$OWNER" ] || chown "$OWNER:" "$MOUNT" ;;
 disconnect)
   if findmnt -rn -M "$MOUNT" >/dev/null; then
