@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2
+
+- Windows: Steam started without the drive when it was opened again while the drive was still being disconnected. The launcher now waits and connects it again.
+
 ## 1.1
 
 - Windows 11: setup, start and removal with PowerShell, in the folder `windows`. The drive uses NTFS.

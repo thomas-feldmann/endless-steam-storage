@@ -25,7 +25,11 @@ function Get-Reason { Get-Content "$PSScriptRoot\last-result.txt" -ErrorAction S
 # Started already: only pass on the call, for example a steam:// link
 $mutex = New-Object System.Threading.Mutex($false, 'Local\EndlessSteamStorage')
 try { $first = $mutex.WaitOne(0) } catch [System.Threading.AbandonedMutexException] { $first = $true }
-if (-not $first) { Start-Steam; exit }
+# Steam is gone, but the other launcher still disconnects the drive: wait for it, then connect again
+while (-not $first) {
+    if (Test-Steam) { Start-Steam; exit }
+    try { $first = $mutex.WaitOne(500) } catch [System.Threading.AbandonedMutexException] { $first = $true }
+}
 
 if (-not (Test-Drive)) {
     $tcp = New-Object System.Net.Sockets.TcpClient

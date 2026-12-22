@@ -101,6 +101,7 @@ If the script creates the drive, it is a file that grows with your games. An emp
 - **Debian 13 as the server, Ubuntu 24.04 as the computer,** with a stand-in program instead of Steam: creating, connecting, writing, disconnecting, restarting both machines, a server that does not answer, finding the server in the network, installing twice and removing.
 - **Unraid 7.4.1 as the server, Ubuntu 24.04 with the real Steam package:** setup, Steam's first start with its own updates and restarts, a `steam://` link, closing Steam, a download with Valve's SteamCMD onto the drive, comparing the files after reconnecting, and removing.
 
+- **Version 1.2, Windows 11 with the real Steam client,** Proxmox as the server: starting and closing Steam, and starting it again while the drive is still being disconnected.
 - **Version 1.1, Debian 13 as the server and as the computer:** an existing iSCSI drive with a CHAP login, a wrong password, a drive with other data (refused), an update from version 1.0, with a stand-in program instead of Steam.
 - **Version 1.1, Windows 11 with the real Steam client,** Debian 13 and Proxmox as servers: creating the drive over SSH, an existing drive with a CHAP login, formatting, starting and closing Steam, a file that is still open while disconnecting, space given back after deleting, and removing.
 
